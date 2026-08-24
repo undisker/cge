@@ -603,6 +603,20 @@
 }
 {$define USE_VAMPYRE_IMAGING}
 
+{ FORK NOTE: this build gets Vampyre Imaging from the external Dracoola
+  build (../dracoola, wired in packages/lazarus/castle_engine_base.lpk and
+  src/files/tools/castleinternaltools.pas) rather than the bundled
+  src/vampyre_imaginglib copy, which is left in place but never referenced.
+  The upstream advice about registering the bundled VampyreImagingPackage
+  .lpk files therefore does not apply here.
+
+  Channel order is NOT changed: Dracoola's TColor24Rec / TColor32Rec are
+  B,G,R(,A), identical to upstream Vampyre, so the R<->B swaps in
+  castleimages_vampyre_imaging.inc are required and are left exactly as
+  upstream wrote them. An earlier version of this fork skipped them and
+  produced red/blue transposed textures. }
+
+
 { GPU texture compression ---------------------------------------------------- }
 
 { If defined, use "astcenc" tool to compress textures to ASTC

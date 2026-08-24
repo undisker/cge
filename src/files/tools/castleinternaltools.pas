@@ -100,14 +100,18 @@ const
     'physics',
     'physics/kraft',
     'deprecated_units',
-    { Vampyre Imaging Library }
-    'vampyre_imaginglib/src/Source',
-    'vampyre_imaginglib/src/Source/JpegLib',
-    'vampyre_imaginglib/src/Source/ZLib',
-    'vampyre_imaginglib/src/Extras/Extensions',
-    'vampyre_imaginglib/src/Extensions/J2KObjects',
-    'vampyre_imaginglib/src/Extensions/LibTiff',
-    'vampyre_imaginglib/src/Extensions'
+    { Vampyre Imaging Library: this fork uses the external Dracoola build
+      instead of the bundled src/vampyre_imaginglib copy, which is left in
+      place but never referenced. Paths are relative to <engine>/src/, so
+      ../../dracoola is a sibling of the engine directory. Mirrors the
+      dracoola entries in packages/lazarus/castle_engine_base.lpk.
+      JpegLib and the J2K/LibTiff object dirs are gone: Dracoola uses
+      libjpeg-turbo and loads LibTiff/OpenJPEG dynamically. }
+    '../../dracoola/Source',
+    '../../dracoola/Source/JpegTurbo',
+    '../../dracoola/Source/ZLib',
+    '../../dracoola/Extensions',
+    '../../dracoola/Extensions/LibTiff'
   );
 
   { Additional include/units paths, only for Delphi. }
@@ -119,10 +123,9 @@ const
 
   { Paths for library (object) files.
     For FPC these are passed using -Fl. }
-  EngineLibraryPaths: array [0..1] of String = (
-    'vampyre_imaginglib/src/Extensions/J2KObjects',
-    'vampyre_imaginglib/src/Extensions/LibTiff/Compiled'
-  );
+  { Empty in this fork: Dracoola links LibTiff and OpenJPEG dynamically
+    (LibTiffDynLib, OpenJpegDynLib), so there are no static object dirs. }
+  EngineLibraryPaths: array of String = ();
 
 type
   { CGE project dependencies. }
